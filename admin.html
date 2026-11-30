@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Registrations box | Siva's Kids Mega Talent Hunt 2027</title>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    body { background: var(--d-bg); color: var(--d-text); min-height: 100vh; }
+    .a-head { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 24px; border-bottom: 1px solid var(--d-line); background: var(--d-deep); }
+    .a-head img { width: 36px; height: 36px; }
+    .a-head b { font-weight: 500; }
+    .a-head .tag { font-size: 12px; line-height: 16px; padding: 2px 8px; border-radius: 6px; background: var(--d-raised); color: var(--d-text-2); }
+    .a-head .count { margin-left: auto; font-size: 14px; color: var(--d-text-2); }
+    .a-head .count strong { color: var(--d-text); font-weight: 500; }
+    .a-main { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+    .a-note { display: flex; gap: 12px; padding: 12px 16px; border-radius: 10px; background: var(--d-card); border: 1px solid var(--d-line); color: var(--d-text-2); font-size: 14px; line-height: 20px; margin-bottom: 24px; }
+
+    /* the box, and the space above its slot where each paper is shown before it drops in */
+    .stage { position: relative; height: 520px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .chute { position: absolute; left: 0; right: 0; top: 0; bottom: 188px; clip-path: inset(-200px -200px 0 -200px); } /* clips only at the slot */
+    .paper { position: absolute; left: 50%; top: 0; width: 168px; margin-left: -84px; padding: 16px 16px 20px; border-radius: 6px;
+      background: #fdfbf7; color: var(--text); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); transform: translateY(-120%); }
+    .paper small { display: block; font-size: 11px; line-height: 14px; color: var(--muted); }
+    .paper .no { font-family: ui-monospace, Consolas, monospace; font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: 0.06em; margin: 6px 0 4px; }
+    .paper .nm { font-size: 14px; line-height: 18px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .paper i { display: block; height: 4px; border-radius: 2px; background: var(--raised); margin-top: 8px; }
+    .paper i + i { width: 70%; }
+    .box { position: relative; width: 300px; z-index: 1; }
+    .lid { height: 28px; border-radius: 10px 10px 4px 4px; background: #2f2c28; border: 1px solid var(--d-line); display: grid; place-items: center; }
+    .slot { width: 196px; height: 8px; border-radius: 4px; background: #0b0a09; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8); }
+    .front { height: 170px; margin: 4px 8px 0; border-radius: 4px 4px 12px 12px; background: var(--d-raised); border: 1px solid var(--d-line);
+      display: grid; place-items: center; text-align: center; align-content: center; gap: 6px; }
+    .front img { width: 52px; height: 52px; }
+    .front span { font-size: 13px; line-height: 16px; color: var(--d-text-2); }
+    .front strong { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 32px; font-variant-numeric: tabular-nums; }
+    .box.bump { animation: bump 380ms var(--ease); }
+    @keyframes bump { 40% { transform: translateY(4px) scaleY(0.98); } }
+
+    .latest { text-align: center; margin-top: 28px; min-height: 140px; }
+    .latest .label { font-size: 14px; color: var(--d-text-2); }
+    .latest .big { font-family: ui-monospace, Consolas, monospace; font-size: 72px; line-height: 80px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
+    .latest .who { font-size: 15px; color: var(--d-text-2); }
+    .latest.pop .big { animation: pop 420ms var(--ease); }
+    @keyframes pop { from { transform: scale(0.85); opacity: 0.3; } }
+
+    .all { margin-top: 32px; border-top: 1px solid var(--d-line); padding-top: 20px; }
+    .all h2 { font-size: 14px; font-weight: 500; color: var(--d-text-2); margin: 0 0 12px; }
+    .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .chips li { padding: 8px 12px; border-radius: 8px; background: var(--d-card); border: 1px solid var(--d-line); font-size: 13px; line-height: 18px; color: var(--d-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chips b { font-family: ui-monospace, Consolas, monospace; font-size: 15px; color: var(--d-text); margin-right: 6px; }
+
+    .gate { max-width: 360px; margin: 64px auto; display: grid; gap: 12px; }
+    .gate input { height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--d-line); background: var(--d-card); color: var(--d-text); font: inherit; }
+    .gate .err { color: #f87171; font-size: 13px; min-height: 18px; }
+    @media (max-width: 560px) { .latest .big { font-size: 56px; line-height: 64px; } .stage { height: 480px; } }
+  </style>
+</head>
+<body>
+  <header class="a-head">
+    <img src="assets/img/logo.png" alt="">
+    <b>Registrations box</b><span class="tag">Private</span>
+    <span class="count"><strong id="count">0</strong> registered</span>
+  </header>
+
+  <main class="a-main">
+    <div class="a-note" id="demo" hidden>Demo: the website is not connected to the Google Sheet yet, so these papers are samples</div>
+
+    <form class="gate" id="gate" hidden>
+      <label for="key">Admin password (the ADMIN_KEY in the Sheet script)</label>
+      <input id="key" type="password" autocomplete="current-password" required>
+      <span class="err" id="gate-err"></span>
+      <button class="btn btn-accent" type="submit">Open the box</button>
+    </form>
+
+    <section id="board" hidden>
+      <div class="stage">
+        <div class="chute" id="chute"></div>
+        <div class="box" id="box">
+          <div class="lid"><span class="slot"></span></div>
+          <div class="front"><img src="assets/img/logo.png" alt=""><span>Talent Hunt 2027</span><strong id="box-count">0</strong></div>
+        </div>
+      </div>
+      <div class="latest" id="latest" aria-live="polite">
+        <div class="label">Latest registration no</div>
+        <div class="big" id="latest-no">----</div>
+        <div class="who" id="latest-who">Waiting for the first registration</div>
+      </div>
+      <div class="all"><h2>All registration numbers, newest first</h2><ul class="chips" id="chips"></ul></div>
+    </section>
+  </main>
+
+  <script src="assets/site.js"></script>
+  <script>
+  // Private board: every registration drops into the box as a paper, one by one, with its number below.
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    const seen = new Set(), queue = [];
+    let shown = 0, running = false;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ago = (ms) => { const m = Math.round((Date.now() - ms) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); };
+
+    function land(r) {
+      shown++;
+      $("#count").textContent = $("#box-count").textContent = shown;
+      $("#latest-no").textContent = r.no;
+      $("#latest-who").textContent = `${r.name} · ${ago(r.at)}`;
+      const li = document.createElement("li");
+      li.innerHTML = "<b></b><span></span>";
+      li.firstChild.textContent = r.no; li.lastChild.textContent = r.name;
+      $("#chips").prepend(li);
+      const L = $("#latest"); L.classList.remove("pop"); void L.offsetWidth; L.classList.add("pop");
+      const B = $("#box"); B.classList.remove("bump"); void B.offsetWidth; B.classList.add("bump");
+    }
+
+    async function drop(r) {
+      if (still) return land(r);
+      const dur = queue.length > 20 ? 450 : queue.length > 3 ? 1000 : 2600; // a long backlog plays faster
+      const p = document.createElement("div");
+      p.className = "paper";
+      p.innerHTML = '<small>Talent Hunt 2027</small><small>Registration no</small><div class="no"></div><div class="nm"></div><i></i><i></i>';
+      p.querySelector(".no").textContent = r.no; p.querySelector(".nm").textContent = r.name;
+      $("#chute").append(p);
+      await p.animate([
+        { transform: "translateY(-24px) rotate(-10deg)", opacity: 0 },
+        { transform: "translateY(96px) rotate(3deg)", opacity: 1, offset: 0.22 },
+        { transform: "translateY(104px) rotate(0deg)", opacity: 1, offset: 0.62 },
+        { transform: "translateY(360px) rotate(0deg)", opacity: 1 },
+      ], { duration: dur, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }).finished;
+      p.remove();
+      land(r);
+    }
+
+    async function run() {
+      if (running) return;
+      running = true;
+      while (queue.length) await drop(queue.shift());
+      running = false;
+    }
+    function add(list) {
+      list.forEach((r) => { if (r.no && !seen.has(String(r.no))) { seen.add(String(r.no)); queue.push(r); } });
+      run();
+    }
+
+    // demo when the Sheet is not connected yet, so the animation can be seen
+    if (!REGISTRATION_ENDPOINT) {
+      $("#demo").hidden = false; $("#board").hidden = false;
+      const names = ["Harshitha K", "Arjun Reddy", "Sai Charan", "Lakshmi P", "Varun Teja", "Meghana S", "Hari Krishna", "Divya Sree", "Nikhil M", "Keerthi V", "Rohith B", "Anjali D"];
+      let i = 0;
+      const fake = () => ({ no: 1000 + Math.floor(Math.random() * 9000), name: names[i++ % names.length], at: Date.now() });
+      add([fake(), fake(), fake()]);
+      const timer = setInterval(() => { add([fake()]); if (i >= 12) clearInterval(timer); }, 4000);
+      return;
+    }
+
+    let key = store.get("skmth-admin") || "";
+    async function poll() {
+      try {
+        const res = await fetch(REGISTRATION_ENDPOINT, { method: "POST", body: JSON.stringify({ action: "admin", key }) });
+        const json = await res.json();
+        if (!json.ok) { store.set("skmth-admin", ""); $("#board").hidden = true; $("#gate").hidden = false; $("#gate-err").textContent = key ? "Wrong password" : ""; return false; }
+        $("#gate").hidden = true; $("#board").hidden = false;
+        add(json.list);
+        return true;
+      } catch { return true; } // offline for a moment: try again on the next round
+    }
+    $("#gate").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      key = $("#key").value; store.set("skmth-admin", key);
+      if (await poll()) setInterval(poll, 20000);
+    });
+    if (key) poll().then((ok) => ok && setInterval(poll, 20000)); else $("#gate").hidden = false;
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | Siva's Kids Mega Talent Hunt 2027</title>
+  <meta name="description" content="Register your child for Siva's Kids Mega Talent Hunt 2027. ₹500 per category. Last date 25 December 2026.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&family=Noto+Sans+Telugu:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="skeleton" aria-hidden="true">
+    <div class="sk-head"><span class="sk sk-logo"></span><span class="sk sk-brand"></span><span class="sk sk-pill"></span></div>
+    <div class="sk-hero sk-short">
+      <div class="sk-text"><span class="sk sk-title" style="width:48%"></span><span class="sk sk-l" style="width:70%"></span><span class="sk sk-l" style="width:40%"></span></div>
+    </div>
+    <div class="sk-form">
+      <span class="sk sk-l" style="width:32%"></span><span class="sk sk-field"></span>
+      <span class="sk sk-l" style="width:20%"></span><span class="sk sk-field"></span>
+      <span class="sk sk-l" style="width:28%"></span><span class="sk sk-field"></span>
+      <span class="sk sk-l" style="width:24%"></span><span class="sk sk-field"></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Siva's Kids Mega Talent Hunt 2027, home">
+        <img src="assets/img/logo.png" alt="Siva Dance Academy logo" width="40" height="40">
+        <span>Siva's Kids Mega Talent Hunt<small data-i18n="brand.sub">Siva Dance Academy, Rajampet</small></span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="te" aria-pressed="false">తెలుగు</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <h1 data-i18n="form.title">Registration form</h1>
+      <p data-i18n="form.sub">Fill in your child's details. Fields marked * are required</p>
+      <p class="num" style="font-size:14px;color:var(--d-muted)" data-i18n="form.last">Registration last date: 25 December 2026</p>
+      <div class="countdown" data-countdown role="timer">
+        <span class="cd-label" data-i18n="hero.closes">Registration closes in</span>
+        <div class="cd-units">
+          <div><b data-cd="d">--</b><small data-i18n="cd.d">Days</small></div>
+          <div><b data-cd="h">--</b><small data-i18n="cd.h">Hours</small></div>
+          <div><b data-cd="m">--</b><small data-i18n="cd.m">Minutes</small></div>
+          <div><b data-cd="s">--</b><small data-i18n="cd.s">Seconds</small></div>
+        </div>
+        <span class="cd-closed" data-i18n="hero.closed" hidden>Registration is closed</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="form-wrap">
+    <div class="notice" id="notice" role="note"><i data-lucide="info"></i><span data-i18n="form.preview"></span></div>
+    <div class="notice" id="closed" hidden><i data-lucide="calendar-x"></i><span data-i18n="form.closed"></span></div>
+
+    <form id="reg-form" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
+      <fieldset>
+        <legend data-i18n="form.student">Student details</legend>
+        <div class="field">
+          <label for="name"><span data-i18n="form.name">Student name</span> *</label>
+          <input id="name" name="name" autocomplete="off" required>
+          <span class="err"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cls"><span data-i18n="form.class">Class</span> *</label>
+            <input id="cls" name="cls" data-i18n-ph="form.classPh" required>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="section"><span data-i18n="form.section">Section</span> <span class="opt" data-i18n="form.opt">optional</span></label>
+            <input id="section" name="section">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="dob"><span data-i18n="form.dob">Date of birth</span> *</label>
+            <input id="dob" name="dob" type="date" min="2012-01-01" max="2024-12-31" required>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="form.age">Age on 31 Jan 2027</span>
+            <div class="age-out" id="age-out" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="school"><span data-i18n="form.school">School name</span> *</label>
+          <input id="school" name="school" required>
+          <span class="err"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span data-i18n="form.cats">Categories</span> *</legend>
+        <p class="hint" style="margin:-8px 0 12px;font-size:13px;color:var(--muted)" data-i18n="form.catsHint">Choose at least one</p>
+        <div class="pick">
+          <label><img src="assets/img/cat-dance.jpg" alt=""><span data-i18n="cat.dance"></span><input type="checkbox" name="cats" value="dance"></label>
+          <label><img src="assets/img/cat-drawing.jpg" alt=""><span data-i18n="cat.drawing"></span><input type="checkbox" name="cats" value="drawing"></label>
+          <label><img src="assets/img/cat-singing.jpg" alt=""><span data-i18n="cat.singing"></span><input type="checkbox" name="cats" value="singing"></label>
+          <label><img src="assets/img/cat-karate.jpg" alt=""><span data-i18n="cat.karate"></span><input type="checkbox" name="cats" value="karate"></label>
+          <label><img src="assets/img/cat-silambam.jpg" alt=""><span data-i18n="cat.silambam"></span><input type="checkbox" name="cats" value="silambam"></label>
+          <label><img src="assets/img/cat-story-telling.jpg" alt=""><span data-i18n="cat.story-telling"></span><input type="checkbox" name="cats" value="story-telling"></label>
+          <label><img src="assets/img/cat-skating.jpg" alt=""><span data-i18n="cat.skating"></span><input type="checkbox" name="cats" value="skating"></label>
+          <label><img src="assets/img/cat-clay-moulding.jpg" alt=""><span data-i18n="cat.clay-moulding"></span><input type="checkbox" name="cats" value="clay-moulding"></label>
+          <label><img src="assets/img/cat-mono-action.jpg" alt=""><span data-i18n="cat.mono-action"></span><input type="checkbox" name="cats" value="mono-action"></label>
+          <label><img src="assets/img/cat-fancy-dress.jpg" alt=""><span data-i18n="cat.fancy-dress"></span><input type="checkbox" name="cats" value="fancy-dress"></label>
+        </div>
+        <span class="err-block" id="cats-err" style="margin-top:8px"></span>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="form.parent">Parent details</legend>
+        <div class="field">
+          <label for="parent"><span data-i18n="form.parentName">Parent or guardian name</span> *</label>
+          <input id="parent" name="parent" required>
+          <span class="err"></span>
+        </div>
+        <div class="field">
+          <label for="mobile"><span data-i18n="form.mobile">Mobile number</span> *</label>
+          <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" required>
+          <span class="hint" data-i18n="form.mobileHint"></span>
+          <span class="err"></span>
+        </div>
+        <div class="field">
+          <label for="address"><span data-i18n="form.address">Address</span> *</label>
+          <textarea id="address" name="address" required></textarea>
+          <span class="err"></span>
+        </div>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" name="decl"><span data-i18n="form.decl"></span></label>
+      <a class="rules-link" href="index.html#rules" target="_blank" rel="noopener" data-i18n="form.rulesLink">Read the Rules &amp; Regulations</a>
+      <span class="err-block" id="decl-err" style="margin-top:8px"></span>
+
+      <div class="total perf-h">
+        <span><span class="label" data-i18n="form.total">Total fee</span><br><span class="calc" id="total-calc">₹500 × 0</span></span>
+        <span class="sum" id="total-sum">₹0</span>
+      </div>
+
+      <p class="privacy" data-i18n="form.privacy"></p>
+      <span class="err-block" id="send-err" style="margin-bottom:12px"></span>
+      <button class="btn btn-ink btn-block" type="submit" data-i18n="form.submit">Register and pay</button>
+    </form>
+
+    <!-- step 2: pay by UPI, then send the transaction number -->
+    <section class="step" id="pay" hidden aria-live="polite">
+      <p class="step-n" data-i18n="pay.step">Step 2 of 2</p>
+      <h2 class="step-title" data-i18n="pay.title">Pay to confirm the registration</h2>
+      <p class="lead" style="margin-top:8px"><span data-i18n="pay.saved">Your details are saved under</span> <strong class="mono" id="pay-code"></strong></p>
+
+      <div class="paycard">
+        <div class="qr-box">
+          <div class="qr" id="pay-qr" role="img" aria-label="UPI QR code"></div>
+          <p class="qr-cap" data-i18n="pay.qrCap">Or scan with any UPI app</p>
+        </div>
+        <div class="payinfo">
+          <span class="stub-label" data-i18n="pay.amount">Amount to pay</span>
+          <div class="pay-amount num" id="pay-amount"></div>
+          <dl>
+            <div><dt data-i18n="pay.to">Pay to</dt><dd id="pay-name"></dd></div>
+            <div><dt data-i18n="pay.upi">UPI ID</dt><dd class="mono" id="pay-vpa"></dd></div>
+            <div><dt data-i18n="pay.note">Note</dt><dd class="mono" id="pay-note"></dd></div>
+          </dl>
+          <a class="btn btn-accent btn-block" id="pay-app" href="#"><i data-lucide="smartphone"></i><span data-i18n="pay.app">Pay with a UPI app</span></a>
+          <p class="hint" data-i18n="pay.how">On a phone, tap the button and choose GPay, PhonePe or Paytm. On a computer, scan the QR with your phone</p>
+        </div>
+      </div>
+      <div class="notice" id="pay-missing" hidden role="note"><i data-lucide="info"></i><span data-i18n="pay.missing"></span></div>
+
+      <form id="utr-form" novalidate>
+        <div class="field">
+          <label for="utr" data-i18n="pay.utr">UPI transaction number (UTR)</label>
+          <input id="utr" name="utr" inputmode="numeric" autocomplete="off" maxlength="16" class="mono">
+          <span class="hint" data-i18n="pay.utrHint">12 digits. After paying, open the payment in your UPI app and look for UTR, UPI Ref No. or Transaction ID</span>
+          <span class="err"></span>
+        </div>
+        <span class="err-block" id="utr-send-err" style="margin-bottom:12px"></span>
+        <button class="btn btn-ink btn-block" type="submit" data-i18n="pay.confirm">I have paid, confirm</button>
+      </form>
+      <button class="link-btn" type="button" id="pay-restart" data-i18n="pay.restart">Start a new registration instead</button>
+    </section>
+
+    <!-- step 3: the ticket -->
+    <section class="done" id="done" aria-live="polite">
+      <div class="congrats">
+        <i data-lucide="circle-check"></i>
+        <div>
+          <h2 class="step-title" id="d-title" data-i18n="done.title">Congratulations, your registration is successful</h2>
+          <p id="d-sub" class="lead" style="margin-top:8px" data-i18n="done.sub"></p>
+        </div>
+      </div>
+      <article class="pass ticket">
+        <div class="pass-main">
+          <div class="pass-band"><img src="assets/img/logo.png" alt="" width="56" height="56"></div>
+          <div class="pass-title">
+            <div class="kind"><span data-i18n="pass.kind">Entry pass</span><em id="p-kind-tag" data-i18n="pass.sample">Sample</em></div>
+            <h3 data-i18n="pass.title">Siva's Kids Mega Talent Hunt 2027</h3>
+          </div>
+          <dl>
+            <div class="wide"><dt data-i18n="pass.participant">Participant</dt><dd class="big" id="p-student"></dd></div>
+            <div><dt data-i18n="pass.group">Age group</dt><dd id="p-group"></dd></div>
+            <div><dt data-i18n="pass.class">Class</dt><dd id="p-class"></dd></div>
+            <div class="wide"><dt data-i18n="pass.school">School</dt><dd id="p-school"></dd></div>
+            <div class="wide"><dt data-i18n="pass.talents">Talents registered</dt><dd><ul class="talents" id="p-cats"></ul></dd></div>
+            <div><dt data-i18n="pass.parent">Parent</dt><dd id="p-parent"></dd></div>
+            <div><dt data-i18n="pass.mobile">Mobile</dt><dd class="num" id="p-mobile"></dd></div>
+          </dl>
+          <div class="pass-event">
+            <div><span class="stub-label" data-i18n="pass.date">Competition</span><strong data-i18n="pass.dateLong">Sunday, 31 January 2027</strong></div>
+            <div><span class="stub-label" data-i18n="pass.venue">Venue</span><strong data-i18n="facts.venueV">To be announced</strong></div>
+            <div><span class="stub-label" data-i18n="pass.payment">Payment</span><strong><span class="num" id="p-paid"></span> · UTR <span class="mono" id="p-utr"></span></strong>
+              <span class="status" data-i18n="pass.status">Submitted, our team will verify</span></div>
+          </div>
+          <div class="pass-org">
+            <span data-i18n="pass.org">Organised by Siva Dance Academy, Rajampet</span>
+            <span>Opp. S Mart Books and Stationary, Noonevaripalli Road, Rajampet</span>
+            <span class="num"><span data-i18n="ct.director">Program Director</span> 99122 67182 · <span data-i18n="ct.organizer">Program Organizer</span> 95427 03316</span>
+          </div>
+        </div>
+        <div class="pass-stub perf">
+          <div><span class="stub-label" data-i18n="pass.id">Registration no</span><div class="id" id="p-id"></div></div>
+          <div><span class="stub-label" data-i18n="pass.fee">Total fee</span><div class="fee num" id="p-fee"></div></div>
+          <div><span class="stub-label" data-i18n="pass.date">Competition</span><div style="font-weight:500" data-i18n="pass.dateV">31 Jan 2027</div></div>
+          <p class="stub-note" data-i18n="pass.show">Show this pass at the registration desk</p>
+        </div>
+      </article>
+      <div class="actions">
+        <button class="btn btn-ink" type="button" id="d-print"><i data-lucide="printer"></i><span data-i18n="done.print">Print entry pass</span></button>
+        <a class="btn btn-ghost" id="d-share" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span data-i18n="done.share">Share on WhatsApp</span></a>
+        <button class="btn btn-ghost" type="button" id="d-another" data-i18n="done.another">Register another child</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- must read the rules before paying; opened by the form's submit -->
+  <dialog class="gate" id="rules-gate" aria-labelledby="gate-title">
+    <div class="gate-head">
+      <span class="gate-icon"><i data-lucide="triangle-alert"></i></span>
+      <div>
+        <p class="gate-kicker" data-i18n="gate.kicker">Before you pay</p>
+        <h2 id="gate-title" data-i18n="gate.title">Please read the Rules &amp; Regulations</h2>
+        <p class="gate-sub" data-i18n="gate.sub"></p>
+      </div>
+    </div>
+    <div class="gate-body" id="gate-body" tabindex="0">
+      <ul class="gate-keys">
+        <li><i data-lucide="ban"></i><span data-i18n="gate.k1">Fee is not refundable</span></li>
+        <li><i data-lucide="gavel"></i><span data-i18n="gate.k2">Judges' decision is final</span></li>
+        <li><i data-lucide="timer"></i><span data-i18n="gate.k3">3 minutes per performance</span></li>
+        <li><i data-lucide="backpack"></i><span data-i18n="gate.k4">Bring your own materials</span></li>
+      </ul>
+      <div id="gate-rules"></div>
+      <p class="gate-end" data-i18n="gate.end">You have reached the end of the rules</p>
+    </div>
+    <div class="gate-foot">
+      <p class="gate-hint" id="gate-hint"><i data-lucide="arrow-down"></i><span data-i18n="gate.scroll">Scroll to the end to continue</span></p>
+      <label class="check gate-check"><input type="checkbox" id="gate-agree" disabled><span data-i18n="gate.agree">I have read all the rules and agree to them</span></label>
+      <div class="gate-actions">
+        <button class="btn btn-ghost" type="button" id="gate-back" data-i18n="gate.back">Go back</button>
+        <button class="btn btn-ink" type="button" id="gate-ok" disabled><span data-i18n="gate.pay">Agree and pay</span>&nbsp;<span class="num" id="gate-amt"></span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap" style="grid-template-columns: 1fr">
+      <p class="legal" style="border-top:0;padding-top:0" data-i18n="ft.rights">© 2026 Siva Dance Academy, Rajampet</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

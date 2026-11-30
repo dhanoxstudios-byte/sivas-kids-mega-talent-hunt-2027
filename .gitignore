@@ -1,0 +1,6 @@
+# Kept private, never published:
+# - the Google Sheet script and its guide (contain the organiser's email and admin password)
+google-sheet/
+# - design working files and local helpers
+unslop/
+phone-link-qr.png
