@@ -21,7 +21,6 @@ const ALLOWED_ORIGINS = [
 // Alerts go to this address. The Resend account must be signed up with the SAME address:
 // without a verified domain, Resend's free plan only delivers to the account owner's own email.
 const NOTIFY_EMAIL = "sivaprasad120.dance@gmail.com";
-const RESEND_KEY = Deno.env.get("RESEND_API_KEY"); // set in Supabase > Edge Functions > Secrets
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -57,6 +56,8 @@ Deno.serve(async (req) => {
 
 // One plain-text mail per event. A mail failure is logged and never breaks the registration (the data is already saved).
 async function mail(subject: string, lines: string[]) {
+  // read at call time, so adding the secret in Supabase > Edge Functions > Secrets works without a redeploy
+  const RESEND_KEY = Deno.env.get("RESEND_API_KEY");
   if (!RESEND_KEY) return; // not set up yet
   try {
     const res = await fetch("https://api.resend.com/emails", {
