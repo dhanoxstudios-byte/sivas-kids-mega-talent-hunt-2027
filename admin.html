@@ -152,8 +152,14 @@
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ago = (ms) => { const m = Math.round((Date.now() - ms) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); };
 
-    // ---------- the sound a paper makes as it lands: a soft thump and a two-note chime ----------
-    let ac;
+    // ---------- the sound a paper makes as it lands ----------
+    // assets/sfx/prize.mp3 is built from two real CC0 recordings, nothing synthesized: one strike cut out of
+    // "Chime Notification" by Jofae, played as a rising major arpeggio (0, +4, +7, +7 full) over a soft
+    // "Pop 2" by greenvwbeetle for the paper hitting the bottom. CC0: no attribution needed, credited anyway.
+    const PRIZE = "assets/sfx/prize.mp3";
+    // a few copies, so papers arriving close together each get their own sound instead of cutting the last one off
+    const pool = Array.from({ length: 4 }, () => Object.assign(new Audio(PRIZE), { volume: 0.55, preload: "auto" }));
+    let nextSound = 0;
     const sndBtn = $("#snd");
     let soundOn = store.get("skmth-admin-sound") !== "off";
     sndBtn.classList.toggle("off", !soundOn);
@@ -165,34 +171,12 @@
       sndBtn.setAttribute("aria-pressed", String(soundOn));
       if (soundOn) thunk(); // so you hear what you just turned on
     });
-    // browsers only allow audio after the person has touched the page
-    addEventListener("pointerdown", () => { try { (ac = ac || new AudioContext()).resume(); } catch {} }, { once: true });
 
-    function tone(freq, at, dur, vol) {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.setValueAtTime(freq, at);
-      g.gain.setValueAtTime(0, at);
-      g.gain.linearRampToValueAtTime(vol, at + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-      o.connect(g).connect(ac.destination);
-      o.start(at); o.stop(at + dur + 0.02);
-    }
     function thunk() {
       if (!soundOn) return;
-      try {
-        ac = ac || new AudioContext();
-        if (ac.state === "suspended") ac.resume();
-        const t = ac.currentTime + 0.01;
-        const o = ac.createOscillator(), g = ac.createGain(); // the paper hitting the bottom
-        o.frequency.setValueAtTime(150, t);
-        o.frequency.exponentialRampToValueAtTime(70, t + 0.12);
-        g.gain.setValueAtTime(0.22, t);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-        o.connect(g).connect(ac.destination);
-        o.start(t); o.stop(t + 0.16);
-        tone(880, t + 0.02, 0.32, 0.15);      // A5
-        tone(1318.51, t + 0.10, 0.4, 0.11);   // E6
-      } catch { /* no audio on this device: the board still works */ }
+      const a = pool[nextSound++ % pool.length];
+      // browsers refuse audio until the person has touched the page; then it plays by itself
+      try { a.currentTime = 0; a.play().catch(() => {}); } catch { /* no audio on this device: the board still works */ }
     }
 
     // ---------- views ----------
