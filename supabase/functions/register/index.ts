@@ -18,6 +18,11 @@ const ALLOWED_ORIGINS = [
   "http://192.168.1.2:8080",
 ];
 
+// Alerts go to this address. The Resend account must be signed up with the SAME address:
+// without a verified domain, Resend's free plan only delivers to the account owner's own email.
+const NOTIFY_EMAIL = "sivaprasad120.dance@gmail.com";
+const RESEND_KEY = Deno.env.get("RESEND_API_KEY"); // set in Supabase > Edge Functions > Secrets
+
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
@@ -49,6 +54,21 @@ Deno.serve(async (req) => {
     return reply({ ok: false, error: "server" }, 500);
   }
 });
+
+// One plain-text mail per event. A mail failure is logged and never breaks the registration (the data is already saved).
+async function mail(subject: string, lines: string[]) {
+  if (!RESEND_KEY) return; // not set up yet
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "Talent Hunt <onboarding@resend.dev>", to: [NOTIFY_EMAIL], subject, text: lines.join(String.fromCharCode(10)) }),
+    });
+    if (!res.ok) console.error("resend", res.status, await res.text());
+  } catch (err) {
+    console.error("resend", err);
+  }
+}
 
 // ---------- register ----------
 const text = (v: unknown, min: number, max: number) => typeof v === "string" && v.trim().length >= min && v.length <= max;
@@ -106,7 +126,18 @@ async function register(d: any) {
   for (let tries = 0; tries < 30; tries++) {
     const reg_no = 1000 + Math.floor(Math.random() * 9000);
     const ins = await db.from("registrations").insert({ ...row, reg_no }).select("id, reg_no").single();
-    if (!ins.error) return { ok: true, code: "SKMTH27-" + String(ins.data.id).padStart(4, "0"), no: ins.data.reg_no };
+    if (!ins.error) {
+      const code = "SKMTH27-" + String(ins.data.id).padStart(4, "0");
+      await mail(`New registration no. ${reg_no} - ${name} - Rs. ${row.total_fee}`, [
+        `Registration no: ${reg_no}`, `ID: ${code}`, `Student: ${name}`,
+        `Class: ${row.class}${row.section ? " (" + row.section + ")" : ""}`,
+        `Date of birth: ${row.dob} (age ${age} on 31 Jan 2027, ${row.age_group})`, `School: ${row.school}`,
+        `Categories: ${row.categories.join(", ")}`, `Total fee: Rs. ${row.total_fee}`,
+        `Parent: ${row.parent}`, `Mobile: ${mobile}`, `Address: ${row.address}`, "",
+        "Payment: not yet. Another mail comes when the parent sends the UPI UTR.",
+      ]);
+      return { ok: true, code, no: ins.data.reg_no };
+    }
     if (ins.error.code !== "23505") throw ins.error;
   }
   throw new Error("no free registration number");
@@ -122,7 +153,7 @@ async function payment(d: any) {
   if (used.error) throw used.error;
   if (used.data.length) return { ok: false, error: "utrused" };
 
-  const found = await db.from("registrations").select("id, reg_no, mobile, payment_status").eq("id", id).maybeSingle();
+  const found = await db.from("registrations").select("id, reg_no, mobile, payment_status, student_name, categories, total_fee, parent").eq("id", id).maybeSingle();
   if (found.error) throw found.error;
   // code and mobile must match, so nobody can mark another child's entry
   if (!found.data || found.data.mobile !== d.mobile) return { ok: false, error: "notfound" };
@@ -147,6 +178,17 @@ async function payment(d: any) {
     if (upd.error.code === "23505") return { ok: false, error: "utrused" };
     throw upd.error;
   }
+  let proofLine = "Screenshot: not sent";
+  if (proofPath) {
+    const link = await db.storage.from("payment-proofs").createSignedUrl(proofPath, 7 * 24 * 3600); // private, link works 7 days
+    proofLine = "Screenshot (link works 7 days): " + (link.data?.signedUrl ?? "see Supabase Storage > payment-proofs");
+  }
+  const f = found.data;
+  await mail(`Payment to check: no. ${f.reg_no} - Rs. ${f.total_fee} (UTR ${d.utr})`, [
+    `Registration no: ${f.reg_no}`, `Student: ${f.student_name}`, `Categories: ${f.categories.join(", ")}`,
+    `Amount: Rs. ${f.total_fee}`, `UTR: ${d.utr}`, `Parent: ${f.parent} (${f.mobile})`, proofLine, "",
+    "Check this UTR in your PhonePe or bank app, then set payment_status to Paid in Supabase.",
+  ]);
   return { ok: true, code: d.code };
 }
 
