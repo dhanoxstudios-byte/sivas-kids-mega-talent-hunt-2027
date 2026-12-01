@@ -2,8 +2,8 @@
 const EVENT_DAY = new Date("2027-01-31T00:00:00+05:30");
 const DEADLINE = new Date("2026-12-25T23:59:59+05:30");
 const FEE = 500;
-// shortcut: no storage yet (design only), the form shows a preview slip; set this to a POST endpoint (e.g. Google Apps Script) to save
-const REGISTRATION_ENDPOINT = "";
+// Supabase Edge Function "register" (source in supabase/functions/register): saves registrations, payments and screenshots
+const REGISTRATION_ENDPOINT = "https://ebvshjplvqpbvxpmmgfp.supabase.co/functions/v1/register";
 const PHONES = { director: "9912267182", organizer: "9542703316" };
 // name must match the UPI account (PhonePe QR of the director); an empty id turns the QR and pay button off
 const UPI = { id: "9912267182@ybl", name: "PENIGALAPATI SIVA PRASAD" };
@@ -145,6 +145,9 @@ const T = {
     "pay.confirm": "I have paid, confirm", "pay.restart": "Start a new registration instead",
     "err.utr": "Enter the 12-digit UTR number from your UPI app",
     "err.utrused": "This UTR is already used for another registration. Check the number or call us",
+    "pay.proof": "Payment screenshot",
+    "pay.proofHint": "Helps our team check your payment faster",
+    "err.proof": "That file could not be uploaded. Choose a photo (JPG or PNG) or leave it empty",
     "err.notfound": "We could not find this registration. Please call 9912267182",
     "done.title": "Congratulations, your registration is successful",
     "done.sub": "Here is your entry pass. Our team will check the payment and call you only if something is missing",
@@ -290,6 +293,9 @@ const T = {
     "pay.confirm": "చెల్లించాను, నిర్ధారించండి", "pay.restart": "బదులుగా కొత్త రిజిస్ట్రేషన్ మొదలుపెట్టండి",
     "err.utr": "మీ UPI యాప్‌లోని 12 అంకెల UTR నంబర్ ఇవ్వండి",
     "err.utrused": "ఈ UTR ఇప్పటికే మరో రిజిస్ట్రేషన్‌కు వాడారు. నంబర్ సరిచూడండి లేదా మాకు కాల్ చేయండి",
+    "pay.proof": "చెల్లింపు స్క్రీన్‌షాట్",
+    "pay.proofHint": "మా బృందం మీ చెల్లింపును త్వరగా సరిచూడటానికి ఉపయోగపడుతుంది",
+    "err.proof": "ఈ ఫైల్ అప్‌లోడ్ కాలేదు. ఫోటో (JPG లేదా PNG) ఎంచుకోండి లేదా ఖాళీగా వదిలేయండి",
     "err.notfound": "ఈ రిజిస్ట్రేషన్ కనిపించలేదు. దయచేసి 9912267182 కు కాల్ చేయండి",
     "done.title": "అభినందనలు, మీ రిజిస్ట్రేషన్ విజయవంతమైంది",
     "done.sub": "ఇదిగో మీ ఎంట్రీ పాస్. మా బృందం చెల్లింపును సరిచూస్తుంది, ఏదైనా లోపం ఉంటేనే మీకు కాల్ చేస్తుంది",
@@ -559,6 +565,19 @@ if (form) {
     } finally { btn.disabled = false; }
   });
 
+  // phone screenshots are large: resize to at most 1600 px and send as JPEG (about 200-400 KB)
+  async function shrinkImage(file) {
+    try {
+      if (!file.type.startsWith("image/")) return null;
+      const img = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = Object.assign(document.createElement("canvas"), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const data = c.toDataURL("image/jpeg", 0.8).split(",")[1];
+      return data ? { type: "image/jpeg", data } : null;
+    } catch { return null; }
+  }
+
   utrForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const utr = utrForm.elements.utr.value.replace(/\s/g, "");
@@ -571,11 +590,14 @@ if (form) {
     const btn = utrForm.querySelector('button[type="submit"]');
     btn.disabled = true;
     try {
+      const file = utrForm.elements.proof.files[0];
+      const proof = file ? await shrinkImage(file) : null;
+      if (file && !proof) { sendErr.textContent = t("err.proof"); sendErr.classList.add("show"); return; }
       const res = await fetch(REGISTRATION_ENDPOINT, { method: "POST",
-        body: JSON.stringify({ action: "payment", code: current.code, utr, mobile: current.data.mobile }) });
+        body: JSON.stringify({ action: "payment", code: current.code, utr, mobile: current.data.mobile, proof }) });
       const json = await res.json();
       if (json.ok) return done();
-      sendErr.textContent = t({ invalid: "err.utr", utrused: "err.utrused", notfound: "err.notfound", rate: "err.rate" }[json.error] || "err.send");
+      sendErr.textContent = t({ invalid: "err.utr", utrused: "err.utrused", notfound: "err.notfound", rate: "err.rate", proof: "err.proof" }[json.error] || "err.send");
       sendErr.classList.add("show");
     } catch {
       sendErr.textContent = t("err.send");

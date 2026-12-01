@@ -414,6 +414,8 @@ html, body { overscroll-behavior-y: contain; } /* our own pull indicator replace
   .gate-keys li { font-size: 13px; padding: 8px 10px; }
 }
 
+.field input[type="file"] { height: auto; padding: 10px 12px; font-size: 14px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .nav, .site-header .btn-sm { display: none; }

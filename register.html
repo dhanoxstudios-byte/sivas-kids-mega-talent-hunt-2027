@@ -182,6 +182,11 @@
           <span class="hint" data-i18n="pay.utrHint">12 digits. After paying, open the payment in your UPI app and look for UTR, UPI Ref No. or Transaction ID</span>
           <span class="err"></span>
         </div>
+        <div class="field">
+          <label for="proof"><span data-i18n="pay.proof">Payment screenshot</span> <span class="opt" data-i18n="form.opt">optional</span></label>
+          <input id="proof" name="proof" type="file" accept="image/*">
+          <span class="hint" data-i18n="pay.proofHint">Helps our team check your payment faster</span>
+        </div>
         <span class="err-block" id="utr-send-err" style="margin-bottom:12px"></span>
         <button class="btn btn-ink btn-block" type="submit" data-i18n="pay.confirm">I have paid, confirm</button>
       </form>
