@@ -69,16 +69,13 @@
     .list-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; }
     .list-head h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 30px; margin: 0; }
     .list-head span { font-size: 14px; color: var(--d-muted); }
-    .list-cols { display: grid; grid-template-columns: 32px 76px 1fr auto; gap: 12px; padding: 0 14px 8px; font-size: 12px; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .list-cols { display: grid; grid-template-columns: 32px 76px 1fr; gap: 12px; padding: 0 14px 8px; font-size: 12px; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .reg-list { counter-reset: r; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .reg-list li { counter-increment: r; display: grid; grid-template-columns: 32px 76px 1fr auto; gap: 12px; align-items: center;
+    .reg-list li { counter-increment: r; display: grid; grid-template-columns: 32px 76px 1fr; gap: 12px; align-items: center;
       padding: 11px 14px; border-radius: 10px; background: var(--d-card); border: 1px solid var(--d-line); }
     .reg-list li::before { content: counter(r); font-size: 13px; color: var(--d-muted); font-variant-numeric: tabular-nums; }
     .reg-list .no { font-family: ui-monospace, Consolas, monospace; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
     .reg-list .nm { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .reg-list .st { font-size: 12px; line-height: 18px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .st.check { background: rgba(240, 168, 48, 0.14); color: var(--accent); }
-    .st.paid { background: rgba(74, 222, 128, 0.14); color: #86efac; }
     .list-empty { margin-top: 20px; font-size: 15px; color: var(--d-muted); }
 
     .gate { max-width: 360px; margin: 64px auto; display: grid; gap: 12px; }
@@ -91,8 +88,6 @@
       .a-head .tag { display: none; }
       .a-main { padding: 24px 16px 56px; }
       .list-cols, .reg-list li { grid-template-columns: 24px 64px 1fr; gap: 10px; }
-      .reg-list .st { grid-column: 2 / -1; justify-self: start; }
-      .list-cols span:last-child { display: none; }
     }
   </style>
 </head>
@@ -141,7 +136,7 @@
 
     <section id="list" hidden>
       <div class="list-head"><h2>All registrations</h2><span><strong id="list-count">0</strong> in all</span></div>
-      <div class="list-cols"><span>#</span><span>Reg no</span><span>Name</span><span>Payment</span></div>
+      <div class="list-cols"><span>#</span><span>Reg no</span><span>Name</span></div>
       <ol class="reg-list" id="reg-list"></ol>
       <p class="list-empty" id="list-empty">No registrations yet</p>
     </section>
@@ -217,12 +212,9 @@
     // the list is filled as soon as the data arrives, so it never waits for the animation
     function listRow(r) {
       const li = document.createElement("li");
-      const paid = /^Paid/i.test(r.status || "");
-      li.innerHTML = '<span class="no"></span><span class="nm"></span><span class="st"></span>';
+      li.innerHTML = '<span class="no"></span><span class="nm"></span>';
       li.children[0].textContent = r.no;
       li.children[1].textContent = r.name;
-      li.children[2].textContent = paid ? "Paid" : "To check";
-      li.children[2].classList.add(paid ? "paid" : "check");
       $("#reg-list").append(li);
       $("#list-count").textContent = ++listed;
       $("#list-empty").hidden = true;
@@ -276,7 +268,7 @@
       $("#demo").hidden = false; unlocked = true; render();
       const names = ["Harshitha K", "Arjun Reddy", "Sai Charan", "Lakshmi P", "Varun Teja", "Meghana S", "Hari Krishna", "Divya Sree", "Nikhil M", "Keerthi V", "Rohith B", "Anjali D"];
       let i = 0;
-      const fake = () => ({ no: 1000 + Math.floor(Math.random() * 9000), name: names[i++ % names.length], at: Date.now(), status: i % 3 ? "UTR received - check and mark Paid" : "Paid" });
+      const fake = () => ({ no: 1000 + Math.floor(Math.random() * 9000), name: names[i++ % names.length], at: Date.now() });
       add([fake(), fake(), fake()]);
       const timer = setInterval(() => { add([fake()]); if (i >= 12) clearInterval(timer); }, 4000);
       return;
