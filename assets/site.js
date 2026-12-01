@@ -134,7 +134,7 @@ const T = {
     "err.send": "Could not save the registration. Please try again or call us",
     "err.dup": "This child is already registered for:", "err.closed": "Registration is closed",
     "err.rate": "Too many tries from this number. Please wait 10 minutes and try again",
-    "pay.step": "Step 2 of 2", "pay.title": "Pay to confirm the registration", "pay.saved": "Your details are saved. Registration no",
+    "pay.step": "Step 2 of 2", "pay.title": "Pay to confirm the registration", "pay.saved": "Entry for", "pay.after": "Your registration number and entry pass come after the payment",
     "pay.amount": "Amount to pay", "pay.to": "Pay to", "pay.upi": "UPI ID", "pay.note": "Note", "pay.app": "Pay with a UPI app",
     "pay.how": "The button opens PhonePe, GPay, Paytm or any UPI app with the amount filled in. After paying, come back here and enter the UTR",
     "pay.qrCap": "Paying from another phone? Scan this QR",
@@ -282,7 +282,7 @@ const T = {
     "err.send": "రిజిస్ట్రేషన్ సేవ్ కాలేదు. మళ్ళీ ప్రయత్నించండి లేదా మాకు కాల్ చేయండి",
     "err.dup": "ఈ చిన్నారి ఇప్పటికే ఈ కేటగిరీల్లో రిజిస్టర్ అయ్యారు:", "err.closed": "రిజిస్ట్రేషన్ ముగిసింది",
     "err.rate": "ఈ నంబర్ నుండి చాలా ప్రయత్నాలు జరిగాయి. 10 నిమిషాల తర్వాత మళ్ళీ ప్రయత్నించండి",
-    "pay.step": "దశ 2 / 2", "pay.title": "రిజిస్ట్రేషన్ నిర్ధారణ కోసం చెల్లించండి", "pay.saved": "మీ వివరాలు సేవ్ అయ్యాయి. రిజిస్ట్రేషన్ నంబర్",
+    "pay.step": "దశ 2 / 2", "pay.title": "రిజిస్ట్రేషన్ నిర్ధారణ కోసం చెల్లించండి", "pay.saved": "ఎవరి కోసం:", "pay.after": "చెల్లింపు పూర్తయ్యాకే మీ రిజిస్ట్రేషన్ నంబర్, ఎంట్రీ పాస్ వస్తాయి",
     "pay.amount": "చెల్లించాల్సిన మొత్తం", "pay.to": "ఎవరికి", "pay.upi": "UPI ఐడి", "pay.note": "నోట్", "pay.app": "UPI యాప్‌తో చెల్లించండి",
     "pay.how": "బటన్ నొక్కితే PhonePe, GPay, Paytm లేదా ఏదైనా UPI యాప్ మొత్తం నింపి తెరుచుకుంటుంది. చెల్లించాక ఇక్కడికి వచ్చి UTR ఇవ్వండి",
     "pay.qrCap": "వేరే ఫోన్ నుండి చెల్లిస్తున్నారా? ఈ QR స్కాన్ చేయండి",
@@ -431,6 +431,7 @@ if (form) {
   let current = null; // { data, code, saved, utr }
   try { current = JSON.parse(store.get("skmth-reg") || "null"); } catch {}
   const keep = () => store.set("skmth-reg", JSON.stringify(current));
+  const payNote = (d) => `SKMTH ${d.name.split(/\s+/)[0]} ${d.mobile.slice(-4)}`; // what the academy sees in its PhonePe history
   const upiLink = (note, amount) => // the VPA stays unencoded: some UPI apps reject %40 for @
     `upi://pay?pa=${UPI.id}&pn=${encodeURIComponent(UPI.name)}&am=${amount}.00&cu=INR&tn=${encodeURIComponent(note)}`;
   const spacedMobile = (m) => m.replace(/^(\d{5})(\d{5})$/, "$1 $2");
@@ -448,8 +449,8 @@ if (form) {
   function render() {
     if (!current) return;
     const { data } = current, total = data.cats.length * FEE, a = ageOn(data.dob);
-    const no = String(current.no || current.code), note = `SKMTH Reg ${no}`; // the note shows in the academy's PhonePe history
-    q("#pay-code").textContent = no;
+    const no = String(current.no || current.code), note = payNote(data);
+    q("#pay-code").textContent = data.name;
     q("#pay-amount").textContent = rupees(total);
     q("#pay-name").textContent = UPI.name;
     q("#pay-vpa").textContent = UPI.id || "—";
@@ -544,7 +545,7 @@ if (form) {
       current = { data, code, no, saved }; keep(); show("pay");
       // on a phone go straight to the UPI app with the amount filled in; the pay screen stays behind it
       // for the UTR, and its button retries if the browser blocked the jump (after a slow save)
-      if (IS_PHONE && UPI.id) location.href = upiLink(`SKMTH Reg ${no}`, data.cats.length * FEE);
+      if (IS_PHONE && UPI.id) location.href = upiLink(payNote(data), data.cats.length * FEE);
     };
     if (!REGISTRATION_ENDPOINT) return next("SKMTH27-0000", 1000 + Math.floor(Math.random() * 9000), false); // preview: a made-up number
     const btn = form.querySelector('button[type="submit"]');

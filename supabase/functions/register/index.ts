@@ -212,10 +212,11 @@ async function admin(d: any) {
     if (!good) await db.from("app_config").upsert({ key: "admin_fail", value: `${fails + 1}|${fails ? sinceStr : Date.now()}` });
     return { ok: false, error: "denied" };
   }
-  const rows = await db.from("registrations").select("reg_no, student_name, created_at, payment_status").order("id");
+  const rows = await db.from("registrations").select("reg_no, student_name, created_at, utr_at, payment_status")
+    .neq("payment_status", "Awaiting payment").order("id"); // a paper drops into the box only once payment is sent
   if (rows.error) throw rows.error;
   return {
     ok: true,
-    list: rows.data.map((r: any) => ({ no: r.reg_no, name: r.student_name, at: Date.parse(r.created_at), status: r.payment_status })),
+    list: rows.data.map((r: any) => ({ no: r.reg_no, name: r.student_name, at: Date.parse(r.utr_at ?? r.created_at), status: r.payment_status })),
   };
 }

@@ -268,6 +268,8 @@ legend { font-size: 17px; line-height: 24px; font-weight: 500; margin-bottom: 16
 #utr { font-size: 17px; letter-spacing: 0.04em; }
 .link-btn { margin-top: 16px; background: none; border: 0; padding: 4px 0; color: var(--text-2); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
+.pay-after { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
 /* ---------- step 3: congratulations ticket ---------- */
 .congrats { display: flex; gap: 16px; align-items: flex-start; }
 .congrats > .icon { width: 32px; height: 32px; flex: none; margin-top: 2px; color: var(--accent-ink); }
