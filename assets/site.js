@@ -119,7 +119,8 @@ const T = {
     "form.name": "Student name", "form.class": "Class", "form.classPh": "e.g. 3rd class or UKG", "form.section": "Section", "form.opt": "optional",
     "form.dob": "Date of birth", "form.age": "Age on 31 Jan 2027", "form.ageEmpty": "Choose the date of birth",
     "form.school": "School name", "form.catsHint": "Choose at least one", "form.parentName": "Parent or guardian name",
-    "form.mobile": "Mobile number", "form.mobileHint": "10 digits. Our team will call this number",
+    "form.mobile": "Mobile number", "form.mobileHint": "10 digits. Our team will call this number", "form.email": "Email", "form.emailHint": "The entry pass is mailed here once the payment is confirmed", "err.email": "Enter a valid email, or leave it empty", "pay.phone": "Or pay to PhonePe number",
+    "wait.step": "Payment sent", "wait.title": "Waiting for payment confirmation", "wait.sub": "We check your payment in PhonePe. As soon as it is confirmed, the registration number and entry pass appear on this page and are mailed to you. You can close this page and open it again later on this phone.", "wait.check": "Check now", "wait.still": "Not confirmed yet. This page checks again by itself every 20 seconds.", "wait.rejected": "We could not find this payment. Check the UTR and send it again, or call 99122 67182.",
     "form.address": "Address",
     "form.decl": "I hereby declare that the information given above is correct to the best of my knowledge. I have read the Rules & Regulations of Siva's Kids Mega Talent Hunt 2027 and agree to follow them, and I understand that the registration fee is not refundable",
     "form.privacy": "Your details are used only by the organisers for this event and are never shown publicly",
@@ -149,11 +150,11 @@ const T = {
     "err.proof": "That file could not be uploaded. Choose a photo (JPG or PNG) or leave it empty",
     "err.notfound": "We could not find this registration. Please call 9912267182",
     "done.title": "Congratulations, your registration is successful",
-    "done.sub": "Here is your entry pass. Our team will check the payment and call you only if something is missing",
+    "done.sub": "Your payment is confirmed. Here is your entry pass; it is also mailed to you if you gave an email",
     "done.previewSub": "Preview only: the form is not connected yet, so nothing was saved and no payment was checked",
     "pass.participant": "Participant", "pass.class": "Class", "pass.talents": "Talents registered", "pass.parent": "Parent", "pass.mobile": "Mobile",
     "pass.dateLong": "Sunday, 31 January 2027", "pass.venue": "Venue", "pass.payment": "Payment",
-    "pass.status": "Submitted, our team will verify", "pass.org": "Organised by Siva Dance Academy, Rajampet",
+    "pass.status": "Payment confirmed", "pass.org": "Organised by Siva Dance Academy, Rajampet",
     "pass.show": "Show this pass at the registration desk",
     "done.print": "Print entry pass", "done.share": "Share on WhatsApp", "done.another": "Register another child",
     "done.shareText": "I registered for Siva's Kids Mega Talent Hunt 2027. Register your child too:"
@@ -267,7 +268,8 @@ const T = {
     "form.name": "విద్యార్థి పేరు", "form.class": "తరగతి", "form.classPh": "ఉదా: 3వ తరగతి లేదా UKG", "form.section": "సెక్షన్", "form.opt": "ఐచ్ఛికం",
     "form.dob": "పుట్టిన తేదీ", "form.age": "31 జనవరి 2027 నాటికి వయసు", "form.ageEmpty": "పుట్టిన తేదీ ఎంచుకోండి",
     "form.school": "పాఠశాల పేరు", "form.catsHint": "కనీసం ఒకటి ఎంచుకోండి", "form.parentName": "తల్లిదండ్రులు లేదా సంరక్షకుల పేరు",
-    "form.mobile": "మొబైల్ నంబర్", "form.mobileHint": "10 అంకెలు. మా బృందం ఈ నంబర్‌కు కాల్ చేస్తుంది",
+    "form.mobile": "మొబైల్ నంబర్", "form.email": "ఈమెయిల్", "form.emailHint": "చెల్లింపు నిర్ధారణ అయ్యాక ఎంట్రీ పాస్ ఈ ఈమెయిల్‌కి వస్తుంది", "err.email": "సరైన ఈమెయిల్ ఇవ్వండి, లేదా ఖాళీగా వదిలేయండి", "pay.phone": "లేదా ఈ PhonePe నంబర్‌కి చెల్లించండి",
+    "wait.step": "చెల్లింపు పంపారు", "wait.title": "చెల్లింపు నిర్ధారణ కోసం వేచి ఉంది", "wait.sub": "మీ చెల్లింపును PhonePe లో సరిచూస్తాం. నిర్ధారణ అవ్వగానే రిజిస్ట్రేషన్ నంబర్, ఎంట్రీ పాస్ ఈ పేజీలో కనిపిస్తాయి, మీ ఈమెయిల్‌కి కూడా వస్తాయి. ఈ పేజీ మూసి, తర్వాత ఇదే ఫోన్‌లో మళ్ళీ తెరవచ్చు.", "wait.check": "ఇప్పుడు చూడండి", "wait.still": "ఇంకా నిర్ధారణ కాలేదు. ఈ పేజీ ప్రతి 20 సెకన్లకు తనంతట తానే మళ్ళీ చూస్తుంది.", "wait.rejected": "ఈ చెల్లింపు మాకు కనిపించలేదు. UTR సరిచూసి మళ్ళీ పంపండి, లేదా 99122 67182 కి కాల్ చేయండి.", "form.mobileHint": "10 అంకెలు. మా బృందం ఈ నంబర్‌కు కాల్ చేస్తుంది",
     "form.address": "చిరునామా",
     "form.decl": "పైన ఇచ్చిన సమాచారం నాకు తెలిసినంత వరకు సరైనదని ప్రకటిస్తున్నాను. శివాస్ కిడ్స్ మెగా టాలెంట్ హంట్ 2027 నియమాలు & నిబంధనలు చదివి, వాటిని పాటిస్తానని అంగీకరిస్తున్నాను. రిజిస్ట్రేషన్ ఫీజు తిరిగి ఇవ్వబడదని నాకు తెలుసు",
     "form.privacy": "మీ వివరాలను ఈ కార్యక్రమం కోసం నిర్వాహకులు మాత్రమే ఉపయోగిస్తారు. అవి ఎప్పుడూ బహిరంగంగా చూపబడవు",
@@ -301,7 +303,7 @@ const T = {
     "done.previewSub": "ప్రివ్యూ మాత్రమే: ఫారం ఇంకా కనెక్ట్ కాలేదు, కాబట్టి ఏదీ సేవ్ కాలేదు, చెల్లింపు సరిచూడలేదు",
     "pass.participant": "పాల్గొనే చిన్నారి", "pass.class": "తరగతి", "pass.talents": "నమోదు చేసిన కేటగిరీలు", "pass.parent": "తల్లిదండ్రులు", "pass.mobile": "మొబైల్",
     "pass.dateLong": "ఆదివారం, 31 జనవరి 2027", "pass.venue": "వేదిక", "pass.payment": "చెల్లింపు",
-    "pass.status": "సమర్పించారు, మా బృందం సరిచూస్తుంది", "pass.org": "నిర్వహణ: శివ డాన్స్ అకాడమీ, రాజంపేట",
+    "pass.status": "చెల్లింపు నిర్ధారణ అయింది", "pass.org": "నిర్వహణ: శివ డాన్స్ అకాడమీ, రాజంపేట",
     "pass.show": "రిజిస్ట్రేషన్ డెస్క్ వద్ద ఈ పాస్ చూపించండి",
     "done.print": "ఎంట్రీ పాస్ ప్రింట్", "done.share": "వాట్సాప్‌లో షేర్ చేయండి", "done.another": "మరో చిన్నారిని రిజిస్టర్ చేయండి",
     "done.shareText": "శివాస్ కిడ్స్ మెగా టాలెంట్ హంట్ 2027 కోసం రిజిస్టర్ చేశాను. మీ చిన్నారిని కూడా రిజిస్టర్ చేయండి:"
@@ -401,6 +403,7 @@ if (form) {
     parent: (v) => v.trim().length >= 2 || "err.parent",
     mobile: (v) => /^[6-9]\d{9}$/.test(v.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "")) || "err.mobile",
     address: (v) => v.trim().length > 4 || "err.address",
+    email: (v) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "err.email",
   };
 
   function validate() {
@@ -426,7 +429,7 @@ if (form) {
   // Steps: form -> pay (UPI + UTR) -> ticket. The current entry is kept in storage, because phones often
   // reload the tab while the parent is away in the UPI app.
   const q = (s) => document.querySelector(s);
-  const payEl = q("#pay"), doneEl = q("#done"), utrForm = q("#utr-form");
+  const payEl = q("#pay"), waitEl = q("#wait"), doneEl = q("#done"), utrForm = q("#utr-form");
   let current = null; // { data, code, saved, utr }
   try { current = JSON.parse(store.get("skmth-reg") || "null"); } catch {}
   const keep = () => store.set("skmth-reg", JSON.stringify(current));
@@ -436,6 +439,7 @@ if (form) {
   function show(step) {
     form.hidden = step !== "form";
     payEl.hidden = step !== "pay";
+    waitEl.hidden = step !== "wait";
     doneEl.classList.toggle("show", step === "done");
     q("#notice").hidden = step !== "form" || Boolean(REGISTRATION_ENDPOINT);
     render();
@@ -474,6 +478,7 @@ if (form) {
     q("#p-mobile").textContent = spacedMobile(data.mobile);
     q("#p-paid").textContent = rupees(total);
     q("#p-utr").textContent = current.utr || "";
+    q("#wait-utr").textContent = current.utr || "";
     q("#p-id").textContent = no;
     q("#p-fee").textContent = rupees(total);
     const url = location.href.replace(/register\.html.*$/, "");
@@ -535,10 +540,11 @@ if (form) {
       name: $("name").value.trim(), cls: $("cls").value.trim(), section: $("section").value.trim(),
       dob: $("dob").value, age: ageOn($("dob").value), school: $("school").value.trim(), cats: picked(),
       parent: $("parent").value.trim(), mobile: $("mobile").value.replace(/\D/g, "").slice(-10), address: $("address").value.trim(),
+      email: $("email").value.trim(),
     };
     if (!(await readRules(data.cats.length * FEE))) return;
     const next = (code, no, saved) => {
-      current = { data, code, no, saved }; keep(); show("pay");
+      current = { data, code, no, saved, paid: false }; keep(); show("pay");
     };
     if (!REGISTRATION_ENDPOINT) return next("SKMTH27-0000", 1000 + Math.floor(Math.random() * 9000), false); // preview: a made-up number
     const btn = form.querySelector('button[type="submit"]');
@@ -590,7 +596,7 @@ if (form) {
       const res = await fetch(REGISTRATION_ENDPOINT, { method: "POST",
         body: JSON.stringify({ action: "payment", code: current.code, utr, mobile: current.data.mobile, proof }) });
       const json = await res.json();
-      if (json.ok) return done();
+      if (json.ok) { current.utr = utr; keep(); if (json.status === "paid") return checkStatus(); show("wait"); return watch(); }
       sendErr.textContent = t({ invalid: "err.utr", utrused: "err.utrused", notfound: "err.notfound", rate: "err.rate", proof: "err.proof" }[json.error] || "err.send");
       sendErr.classList.add("show");
     } catch {
@@ -602,7 +608,31 @@ if (form) {
   q("#pay-restart").addEventListener("click", restart);
   q("#d-another").addEventListener("click", restart);
   q("#d-print").addEventListener("click", () => window.print());
-  if (current?.data && current.code) show(current.utr ? "done" : "pay");
+  // the ticket and the registration number appear only after the academy confirms the money arrived
+  let timer = null;
+  async function checkStatus(byHand) {
+    if (!current?.saved || !REGISTRATION_ENDPOINT) return;
+    const msg = q("#wait-msg");
+    try {
+      const res = await fetch(REGISTRATION_ENDPOINT, { method: "POST", body: JSON.stringify({ action: "status", code: current.code, mobile: current.data.mobile }) });
+      const json = await res.json();
+      if (!json.ok) return;
+      if (json.status === "paid") { clearInterval(timer); current.no = json.no; current.utr = json.utr || current.utr; current.paid = true; keep(); return show("done"); }
+      if (json.status === "rejected" || json.status === "awaiting") {
+        clearInterval(timer); current.utr = null; keep(); show("pay");
+        if (json.status === "rejected") { const e = q("#utr-send-err"); e.textContent = t("wait.rejected"); e.classList.add("show"); }
+        return;
+      }
+      if (byHand) msg.textContent = t("wait.still");
+    } catch { /* offline for a moment: the next round tries again */ }
+  }
+  function watch() { clearInterval(timer); timer = setInterval(checkStatus, 20000); checkStatus(); }
+  q("#wait-check").addEventListener("click", () => checkStatus(true));
+  if (current?.data && current.code) {
+    if (current.paid || (current.utr && !current.saved)) show("done");
+    else if (current.utr) { show("wait"); watch(); }
+    else { show("pay"); if (current.saved) checkStatus(); }
+  }
 }
 
 // ---------- scroll-in reveal (home page sections) ----------

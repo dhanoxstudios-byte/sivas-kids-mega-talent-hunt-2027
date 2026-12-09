@@ -130,6 +130,12 @@
           <span class="err"></span>
         </div>
         <div class="field">
+          <label for="email"><span data-i18n="form.email">Email</span> <span class="opt" data-i18n="form.opt">optional</span></label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">
+          <span class="hint" data-i18n="form.emailHint">The entry pass is mailed here once the payment is confirmed</span>
+          <span class="err"></span>
+        </div>
+        <div class="field">
           <label for="address"><span data-i18n="form.address">Address</span> *</label>
           <textarea id="address" name="address" required></textarea>
           <span class="err"></span>
@@ -167,6 +173,7 @@
           <div class="pay-amount num" id="pay-amount"></div>
           <dl>
             <div><dt data-i18n="pay.to">Pay to</dt><dd id="pay-name"></dd></div>
+            <div><dt data-i18n="pay.phone">Or pay to PhonePe number</dt><dd class="mono">99122 67182</dd></div>
             <div><dt data-i18n="pay.note">Note</dt><dd class="mono" id="pay-note"></dd></div>
           </dl>
           <a class="btn btn-accent btn-block" id="pay-save" href="#" download="SKMTH-PhonePe-QR.jpg"><i data-lucide="download"></i><span data-i18n="pay.saveQr">Save QR to gallery</span></a>
@@ -191,6 +198,16 @@
         <button class="btn btn-ink btn-block" type="submit" data-i18n="pay.confirm">I have paid, confirm</button>
       </form>
       <button class="link-btn" type="button" id="pay-restart" data-i18n="pay.restart">Start a new registration instead</button>
+    </section>
+
+    <!-- step 2b: waiting until the academy confirms the money arrived -->
+    <section class="step" id="wait" hidden aria-live="polite">
+      <p class="step-n" data-i18n="wait.step">Payment sent</p>
+      <h2 class="step-title" data-i18n="wait.title">Waiting for payment confirmation</h2>
+      <p class="lead" style="margin-top:8px" data-i18n="wait.sub">We check your payment in PhonePe. As soon as it is confirmed, the registration number and entry pass appear on this page and are mailed to you. You can close this page and open it again later on this phone.</p>
+      <p class="pay-after"><span data-i18n="pay.utr">UPI transaction number (UTR)</span>: <strong class="mono" id="wait-utr"></strong></p>
+      <button class="btn btn-ink" type="button" id="wait-check" data-i18n="wait.check">Check now</button>
+      <p class="hint" id="wait-msg" style="margin-top:8px"></p>
     </section>
 
     <!-- step 3: the ticket -->
