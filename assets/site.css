@@ -255,6 +255,7 @@ legend { font-size: 17px; line-height: 24px; font-weight: 500; margin-bottom: 16
 .paycard { display: grid; grid-template-columns: 216px 1fr; gap: 24px; margin: 24px 0; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .qr { width: 216px; height: 216px; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
 .qr svg, .qr img { width: 100%; height: auto; display: block; }
+.qr:has(img) { height: auto; padding: 0; overflow: hidden; } /* the academy's QR card is a tall photo */
 .qr-cap { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); text-align: center; }
 .qr .qr-empty { font-size: 13px; line-height: 18px; color: var(--muted); text-align: center; }
 .payinfo { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -471,6 +472,7 @@ html, body { overscroll-behavior-y: contain; } /* our own pull indicator replace
   .payinfo { width: 100%; }
   .qr-box { order: 2; padding-top: 16px; border-top: 1px solid var(--line); width: 100%; display: grid; justify-items: center; }
   .qr { width: 168px; height: 168px; }
+  .qr:has(img) { width: 220px; height: auto; }
   #pay-app { height: 52px; font-size: 16px; }
   .step-title { font-size: 26px; }
 }
