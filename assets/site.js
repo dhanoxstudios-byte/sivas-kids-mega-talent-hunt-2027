@@ -7,7 +7,6 @@ const REGISTRATION_ENDPOINT = "https://ebvshjplvqpbvxpmmgfp.supabase.co/function
 const PHONES = { director: "9912267182", organizer: "9542703316" };
 // name must match the UPI account (PhonePe QR of the director); an empty id turns the QR and pay button off
 const UPI = { id: "9912267182@ybl", name: "PENIGALAPATI SIVA PRASAD" };
-const IS_PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const CATS = ["dance", "drawing", "singing", "karate", "silambam", "story-telling", "skating", "clay-moulding", "mono-action", "fancy-dress"];
 
 const T = {
@@ -135,9 +134,9 @@ const T = {
     "err.dup": "This child is already registered for:", "err.closed": "Registration is closed",
     "err.rate": "Too many tries from this number. Please wait 10 minutes and try again",
     "pay.step": "Step 2 of 2", "pay.title": "Pay to confirm the registration", "pay.saved": "Entry for", "pay.after": "Your registration number and entry pass come after the payment",
-    "pay.amount": "Amount to pay", "pay.to": "Pay to", "pay.upi": "UPI ID", "pay.note": "Note", "pay.app": "Pay with a UPI app",
-    "pay.how": "The button opens PhonePe, GPay, Paytm or any UPI app with the amount filled in. After paying, come back here and enter the UTR",
-    "pay.qrCap": "Paying from another phone? Scan this QR",
+    "pay.amount": "Amount to pay", "pay.to": "Pay to", "pay.upi": "UPI ID", "pay.note": "Note", "pay.app": "Copy UPI ID", "pay.copied": "UPI ID copied", "pay.saveQr": "Save QR to gallery",
+    "pay.how": "Open PhonePe, GPay or Paytm and pay to the mobile number 99122 67182 or the UPI ID above, or scan the QR (on this phone: save it, then scan it from your gallery). Type the amount shown above and the note. After paying, come back here and enter the UTR",
+    "pay.qrCap": "Scan with any UPI app and type the amount",
     "pay.missing": "Preview: the academy's UPI ID is not added yet, so the QR and the pay button are off",
     "pay.qrEmpty": "The QR appears here once the UPI ID is added",
     "pay.utr": "UPI transaction number (UTR)",
@@ -283,9 +282,9 @@ const T = {
     "err.dup": "ఈ చిన్నారి ఇప్పటికే ఈ కేటగిరీల్లో రిజిస్టర్ అయ్యారు:", "err.closed": "రిజిస్ట్రేషన్ ముగిసింది",
     "err.rate": "ఈ నంబర్ నుండి చాలా ప్రయత్నాలు జరిగాయి. 10 నిమిషాల తర్వాత మళ్ళీ ప్రయత్నించండి",
     "pay.step": "దశ 2 / 2", "pay.title": "రిజిస్ట్రేషన్ నిర్ధారణ కోసం చెల్లించండి", "pay.saved": "ఎవరి కోసం:", "pay.after": "చెల్లింపు పూర్తయ్యాకే మీ రిజిస్ట్రేషన్ నంబర్, ఎంట్రీ పాస్ వస్తాయి",
-    "pay.amount": "చెల్లించాల్సిన మొత్తం", "pay.to": "ఎవరికి", "pay.upi": "UPI ఐడి", "pay.note": "నోట్", "pay.app": "UPI యాప్‌తో చెల్లించండి",
-    "pay.how": "బటన్ నొక్కితే PhonePe, GPay, Paytm లేదా ఏదైనా UPI యాప్ మొత్తం నింపి తెరుచుకుంటుంది. చెల్లించాక ఇక్కడికి వచ్చి UTR ఇవ్వండి",
-    "pay.qrCap": "వేరే ఫోన్ నుండి చెల్లిస్తున్నారా? ఈ QR స్కాన్ చేయండి",
+    "pay.amount": "చెల్లించాల్సిన మొత్తం", "pay.to": "ఎవరికి", "pay.upi": "UPI ఐడి", "pay.note": "నోట్", "pay.app": "UPI ఐడి కాపీ చేయండి", "pay.copied": "UPI ఐడి కాపీ అయింది", "pay.saveQr": "QR గ్యాలరీలో సేవ్ చేయండి",
+    "pay.how": "PhonePe, GPay లేదా Paytm తెరిచి 99122 67182 మొబైల్ నంబర్‌కి లేదా పై UPI ఐడికి చెల్లించండి, లేదా QR స్కాన్ చేయండి (ఇదే ఫోన్ అయితే: QR సేవ్ చేసి, గ్యాలరీ నుండి స్కాన్ చేయండి). పైన చూపిన మొత్తం, నోట్ టైప్ చేయండి. చెల్లించాక ఇక్కడికి వచ్చి UTR ఇవ్వండి",
+    "pay.qrCap": "ఏ UPI యాప్‌తో అయినా స్కాన్ చేసి, మొత్తం టైప్ చేయండి",
     "pay.missing": "ప్రివ్యూ: అకాడమీ UPI ఐడి ఇంకా జోడించలేదు, కాబట్టి QR, చెల్లింపు బటన్ పనిచేయవు",
     "pay.qrEmpty": "UPI ఐడి జోడించిన తర్వాత QR ఇక్కడ కనిపిస్తుంది",
     "pay.utr": "UPI ట్రాన్సాక్షన్ నంబర్ (UTR)",
@@ -432,8 +431,18 @@ if (form) {
   try { current = JSON.parse(store.get("skmth-reg") || "null"); } catch {}
   const keep = () => store.set("skmth-reg", JSON.stringify(current));
   const payNote = (d) => `SKMTH ${d.name.split(/\s+/)[0]} ${d.mobile.slice(-4)}`; // what the academy sees in its PhonePe history
-  const upiLink = (note, amount) => // the VPA stays unencoded: some UPI apps reject %40 for @
-    `upi://pay?pa=${UPI.id}&pn=${encodeURIComponent(UPI.name)}&am=${amount}.00&cu=INR&tn=${encodeURIComponent(note)}`;
+  // PhonePe and GPay decline upi://pay links with a pre-filled amount that come from a website when the payee is a
+  // personal UPI ID ("declined for security reasons"). So the QR is a plain static one, like the QR PhonePe itself shows,
+  // and the parent types the amount; the VPA stays unencoded: some UPI apps reject %40 for @
+  const upiQr = () => `upi://pay?pa=${UPI.id}&pn=${encodeURIComponent(UPI.name)}&cu=INR`;
+  // PNG (not the library's GIF) so UPI apps can scan it from the gallery
+  const qrPng = (qrc) => {
+    const n = qrc.getModuleCount(), cell = 12, pad = 4 * cell, c = document.createElement("canvas");
+    c.width = c.height = n * cell + pad * 2;
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qrc.isDark(r, k)) g.fillRect(pad + k * cell, pad + r * cell, cell, cell);
+    return c.toDataURL("image/png");
+  };
   const spacedMobile = (m) => m.replace(/^(\d{5})(\d{5})$/, "$1 $2");
 
   function show(step) {
@@ -458,10 +467,12 @@ if (form) {
     const app = q("#pay-app"), qr = q("#pay-qr");
     q("#pay-missing").hidden = Boolean(UPI.id);
     app.setAttribute("aria-disabled", String(!UPI.id));
-    app.href = UPI.id ? upiLink(note, total) : "#";
+    const save = q("#pay-save");
+    save.hidden = !UPI.id;
     if (UPI.id && window.qrcode) {
-      const qrc = qrcode(0, "M"); qrc.addData(upiLink(note, total)); qrc.make();
+      const qrc = qrcode(0, "M"); qrc.addData(upiQr()); qrc.make();
       qr.innerHTML = qrc.createSvgTag(4, 0);
+      save.href = qrPng(qrc);
     } else {
       qr.innerHTML = `<span class="qr-empty">${t("pay.qrEmpty")}</span>`;
     }
@@ -543,9 +554,6 @@ if (form) {
     if (!(await readRules(data.cats.length * FEE))) return;
     const next = (code, no, saved) => {
       current = { data, code, no, saved }; keep(); show("pay");
-      // on a phone go straight to the UPI app with the amount filled in; the pay screen stays behind it
-      // for the UTR, and its button retries if the browser blocked the jump (after a slow save)
-      if (IS_PHONE && UPI.id) location.href = upiLink(payNote(data), data.cats.length * FEE);
     };
     if (!REGISTRATION_ENDPOINT) return next("SKMTH27-0000", 1000 + Math.floor(Math.random() * 9000), false); // preview: a made-up number
     const btn = form.querySelector('button[type="submit"]');
@@ -606,6 +614,13 @@ if (form) {
     } finally { btn.disabled = false; }
   });
 
+  q("#pay-app").addEventListener("click", async (e) => {
+    if (!UPI.id) return;
+    const b = e.currentTarget, label = b.querySelector("span");
+    try { await navigator.clipboard.writeText(UPI.id); } catch { prompt(t("pay.upi"), UPI.id); return; }
+    label.textContent = t("pay.copied");
+    setTimeout(() => { label.textContent = t("pay.app"); }, 2000);
+  });
   q("#pay-restart").addEventListener("click", restart);
   q("#d-another").addEventListener("click", restart);
   q("#d-print").addEventListener("click", () => window.print());
