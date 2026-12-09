@@ -69,13 +69,21 @@
     .list-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; }
     .list-head h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 30px; margin: 0; }
     .list-head span { font-size: 14px; color: var(--d-muted); }
-    .list-cols { display: grid; grid-template-columns: 32px 76px 1fr; gap: 12px; padding: 0 14px 8px; font-size: 12px; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .list-cols { display: grid; grid-template-columns: 32px 76px 1fr 32px; gap: 12px; padding: 0 14px 8px; font-size: 12px; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .reg-list { counter-reset: r; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .reg-list li { counter-increment: r; display: grid; grid-template-columns: 32px 76px 1fr; gap: 12px; align-items: center;
+    .reg-list li { counter-increment: r; display: grid; grid-template-columns: 32px 76px 1fr 32px; gap: 12px; align-items: center;
       padding: 11px 14px; border-radius: 10px; background: var(--d-card); border: 1px solid var(--d-line); }
     .reg-list li::before { content: counter(r); font-size: 13px; color: var(--d-muted); font-variant-numeric: tabular-nums; }
     .reg-list .no { font-family: ui-monospace, Consolas, monospace; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
     .reg-list .nm { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reg-list .more { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--d-line); background: transparent; color: var(--d-text-2); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: transform 160ms; }
+    .reg-list .more:hover { color: var(--d-text); background: var(--d-raised); }
+    .reg-list li.open .more { transform: rotate(90deg); }
+    .reg-list .detail { grid-column: 1 / -1; display: none; margin-top: 4px; padding: 12px 14px; border-radius: 8px; background: var(--d-raised); border: 1px solid var(--d-line); }
+    .reg-list li.open .detail { display: grid; gap: 8px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail div { min-width: 0; } .detail .wide { grid-column: 1 / -1; }
+    .detail dt { font-size: 11px; line-height: 14px; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .detail dd { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--d-text); overflow-wrap: anywhere; }
     .list-empty { margin-top: 20px; font-size: 15px; color: var(--d-muted); }
 
     .gate { max-width: 360px; margin: 64px auto; display: grid; gap: 12px; }
@@ -104,7 +112,8 @@
       .a-head { padding: 0 16px; gap: 8px; }
       .a-head .tag { display: none; }
       .a-main { padding: 24px 16px 56px; }
-      .list-cols, .reg-list li { grid-template-columns: 24px 64px 1fr; gap: 10px; }
+      .list-cols, .reg-list li { grid-template-columns: 24px 64px 1fr 32px; gap: 10px; }
+      .reg-list li.open .detail { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -159,7 +168,7 @@
 
     <section id="list" hidden>
       <div class="list-head"><h2>All registrations</h2><span><strong id="list-count">0</strong> in all</span></div>
-      <div class="list-cols"><span>#</span><span>Reg no</span><span>Name</span></div>
+      <div class="list-cols"><span>#</span><span>Reg no</span><span>Name</span><span></span></div>
       <ol class="reg-list" id="reg-list"></ol>
       <p class="list-empty" id="list-empty">No registrations yet</p>
     </section>
@@ -219,9 +228,20 @@
     // the list is filled as soon as the data arrives, so it never waits for the animation
     function listRow(r) {
       const li = document.createElement("li");
-      li.innerHTML = '<span class="no"></span><span class="nm"></span>';
+      li.innerHTML = '<span class="no"></span><span class="nm"></span><button class="more" type="button" aria-expanded="false" aria-label="Show all details">&gt;</button><dl class="detail"></dl>';
       li.children[0].textContent = r.no;
       li.children[1].textContent = r.name;
+      const dl = li.querySelector(".detail"), d = r.d || {};
+      const rows = [["Registration no", r.no], ["Participant", r.name], ["Age group", d.group ? `${d.group} · ${d.age} years` : ""], ["Date of birth", d.dob],
+        ["Class", d.cls ? d.cls + (d.section ? " · " + d.section : "") : ""], ["School", d.school, 1], ["Talents", (d.cats || []).join(", "), 1],
+        ["Parent", d.parent], ["Mobile", d.mobile], ["Email", d.email || "-", 1], ["Address", d.address, 1], ["Fee paid", d.fee ? rupee(d.fee) : ""], ["UTR", d.utr]];
+      for (const [k, v, wide] of rows) {
+        const box = document.createElement("div"); if (wide) box.className = "wide";
+        const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v ?? "";
+        box.append(dt, dd); dl.append(box);
+      }
+      const btn = li.querySelector(".more");
+      btn.onclick = () => { const open = li.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); };
       $("#reg-list").append(li);
       $("#list-count").textContent = ++listed;
       $("#list-empty").hidden = true;

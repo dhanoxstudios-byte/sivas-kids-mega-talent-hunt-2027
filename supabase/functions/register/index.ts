@@ -263,7 +263,8 @@ async function adminOk(d: any) {
 async function admin(d: any) {
   if (!(await adminOk(d))) return { ok: false, error: "denied" };
   // a paper drops into the box only once the payment is approved
-  const paid = await db.from("registrations").select("reg_no, student_name, created_at, utr_at")
+  const paid = await db.from("registrations")
+    .select("reg_no, student_name, created_at, utr_at, class, section, dob, age, age_group, school, categories, total_fee, parent, mobile, parent_email, address, utr")
     .eq("payment_status", PAID).order("id");
   if (paid.error) throw paid.error;
   const pend = await db.from("registrations")
@@ -281,7 +282,11 @@ async function admin(d: any) {
   }
   return {
     ok: true,
-    list: (paid.data as any[]).map((r) => ({ no: r.reg_no, name: r.student_name, at: Date.parse(r.utr_at ?? r.created_at) })),
+    list: (paid.data as any[]).map((r) => ({
+      no: r.reg_no, name: r.student_name, at: Date.parse(r.utr_at ?? r.created_at),
+      d: { cls: r.class, section: r.section, dob: r.dob, age: r.age, group: r.age_group, school: r.school, cats: r.categories, fee: r.total_fee,
+        parent: r.parent, mobile: r.mobile, email: r.parent_email, address: r.address, utr: r.utr },
+    })),
     pending,
   };
 }
