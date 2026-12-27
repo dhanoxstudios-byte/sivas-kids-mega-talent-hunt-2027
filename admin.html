@@ -247,7 +247,13 @@
       $("#list-empty").hidden = true;
     }
 
-    function land(r) {
+    // Papers already seen on this device stay in the box when the page opens again; only new ones fall in.
+    // The first time on a device (nothing remembered yet) everything already there is put in quietly too.
+    const SEEN_KEY = "skmth-admin-seen";
+    const remembered = store.get(SEEN_KEY);
+    const before = new Set(remembered ? remembered.split(",") : []), inBox = new Set(before);
+    // quiet = a paper that was already in the box last time: it is just there, no fall, no sound
+    function land(r, quiet) {
       shown++;
       $("#count").textContent = $("#box-count").textContent = shown;
       $("#latest-no").textContent = r.no;
@@ -256,6 +262,8 @@
       li.innerHTML = "<b></b><span></span>";
       li.firstChild.textContent = r.no; li.lastChild.textContent = r.name;
       $("#chips").prepend(li);
+      inBox.add(String(r.no)); store.set(SEEN_KEY, [...inBox].join(","));
+      if (quiet) return;
       const L = $("#latest"); L.classList.remove("pop"); void L.offsetWidth; L.classList.add("pop");
       const B = $("#box"); B.classList.remove("bump"); void B.offsetWidth; B.classList.add("bump");
       thunk(); // one sound per paper, so a batch of papers makes a batch of sounds
@@ -285,8 +293,16 @@
       while (queue.length) await drop(queue.shift());
       running = false;
     }
+    let first = true;
     function add(list) {
-      list.forEach((r) => { if (r.no && !seen.has(String(r.no))) { seen.add(String(r.no)); listRow(r); queue.push(r); } });
+      const firstTime = first && remembered === null;
+      list.forEach((r) => {
+        const no = String(r.no);
+        if (!r.no || seen.has(no)) return;
+        seen.add(no); listRow(r);
+        if (first && (firstTime || before.has(no))) land(r, true); else queue.push(r);
+      });
+      first = false;
       run();
     }
 
