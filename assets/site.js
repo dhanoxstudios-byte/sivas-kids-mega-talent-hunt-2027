@@ -1,6 +1,6 @@
 // Siva's Kids Mega Talent Hunt 2027 - language toggle, countdown, menu and registration form.
 const EVENT_DAY = new Date("2027-01-31T00:00:00+05:30");
-const DEADLINE = new Date("2026-12-25T23:59:59+05:30");
+const DEADLINE = new Date("2027-01-10T23:59:59+05:30");
 const FEE = 500;
 // Supabase Edge Function "register" (source in supabase/functions/register): saves registrations, payments and screenshots
 const REGISTRATION_ENDPOINT = "https://ebvshjplvqpbvxpmmgfp.supabase.co/functions/v1/register";
@@ -21,7 +21,7 @@ const T = {
     "hero.closes": "Registration closes in", "hero.closed": "Registration is closed",
     "cd.d": "Days", "cd.h": "Hours", "cd.m": "Minutes", "cd.s": "Seconds",
     "facts.comp": "Competition date", "facts.compV": "31 January 2027",
-    "facts.last": "Registration last date", "facts.lastV": "25 December 2026",
+    "facts.last": "Registration last date", "facts.lastV": "10 January 2027",
     "facts.ages": "Age groups", "facts.agesV": "3 to 13 years",
     "facts.fee": "Fee per category", "facts.feeV": "₹500",
     "facts.venue": "Venue", "facts.venueV": "To be announced",
@@ -65,7 +65,7 @@ const T = {
     "rules.r3": "Show a copy of the child's birth certificate or Aadhaar at the registration desk on competition day.",
     "rules.g2": "Registration and fee",
     "rules.r4": "The entry fee is ₹500 per category. A child may enter one or more categories.",
-    "rules.r5": "The last date to register is 25 December 2026. Late entries are not accepted.",
+    "rules.r5": "The last date to register is 10 January 2027. Late entries are not accepted.",
     "rules.r6": "The registration fee is not refundable under any circumstances and cannot be transferred to another child.",
     "rules.r7": "Keep your entry pass and Registration no. safe and show it at the desk on competition day.",
     "rules.g3": "Competition day",
@@ -113,7 +113,7 @@ const T = {
     "ct.venue": "Competition venue: to be announced",
     "ft.links": "Quick links", "ft.contact": "Contact", "ft.rights": "© 2026 Siva Dance Academy, Rajampet",
     "form.title": "Registration form", "form.sub": "Fill in your child's details. Fields marked * are required",
-    "form.last": "Registration last date: 25 December 2026",
+    "form.last": "Registration last date: 10 January 2027",
     "form.preview": "Design preview: this form is not connected yet, so registrations are not saved. To register now, please call 9912267182 or 9542703316",
     "form.student": "Student details", "form.parent": "Parent details", "form.cats": "Categories",
     "form.name": "Student name", "form.class": "Class", "form.classPh": "e.g. 3rd class or UKG", "form.section": "Section", "form.opt": "optional",
@@ -125,7 +125,7 @@ const T = {
     "form.decl": "I hereby declare that the information given above is correct to the best of my knowledge. I have read the Rules & Regulations of Siva's Kids Mega Talent Hunt 2027 and agree to follow them, and I understand that the registration fee is not refundable",
     "form.privacy": "Your details are used only by the organisers for this event and are never shown publicly",
     "form.total": "Total fee", "form.submit": "Register and pay",
-    "form.closed": "Registration closed on 25 December 2026. For questions, please call us",
+    "form.closed": "Registration closed on 10 January 2027. For questions, please call us",
     "err.name": "Enter the full name, at least 2 letters", "err.class": "Enter the class",
     "err.dob": "Choose the date of birth", "err.age": "The child must be 3 to 13 years old on 31 January 2027",
     "err.school": "Enter the school name", "err.cats": "Choose at least one category",
@@ -170,7 +170,7 @@ const T = {
     "hero.closes": "రిజిస్ట్రేషన్ ముగియడానికి", "hero.closed": "రిజిస్ట్రేషన్ ముగిసింది",
     "cd.d": "రోజులు", "cd.h": "గంటలు", "cd.m": "నిమిషాలు", "cd.s": "సెకన్లు",
     "facts.comp": "పోటీ తేదీ", "facts.compV": "31 జనవరి 2027",
-    "facts.last": "రిజిస్ట్రేషన్ చివరి తేదీ", "facts.lastV": "25 డిసెంబర్ 2026",
+    "facts.last": "రిజిస్ట్రేషన్ చివరి తేదీ", "facts.lastV": "10 జనవరి 2027",
     "facts.ages": "వయసు విభాగాలు", "facts.agesV": "3 నుండి 13 ఏళ్ళు",
     "facts.fee": "ప్రతి కేటగిరీకి ఫీజు", "facts.feeV": "₹500",
     "facts.venue": "వేదిక", "facts.venueV": "త్వరలో ప్రకటిస్తాము",
@@ -214,7 +214,7 @@ const T = {
     "rules.r3": "పోటీ రోజున రిజిస్ట్రేషన్ డెస్క్ వద్ద చిన్నారి జనన ధృవీకరణ పత్రం లేదా ఆధార్ కాపీ చూపించాలి.",
     "rules.g2": "రిజిస్ట్రేషన్, ఫీజు",
     "rules.r4": "ప్రవేశ ఫీజు ప్రతి కేటగిరీకి ₹500. ఒక చిన్నారి ఒకటి లేదా అంతకంటే ఎక్కువ కేటగిరీల్లో పాల్గొనవచ్చు.",
-    "rules.r5": "రిజిస్ట్రేషన్ చివరి తేదీ 25 డిసెంబర్ 2026. ఆలస్యంగా వచ్చిన ఎంట్రీలు స్వీకరించబడవు.",
+    "rules.r5": "రిజిస్ట్రేషన్ చివరి తేదీ 10 జనవరి 2027. ఆలస్యంగా వచ్చిన ఎంట్రీలు స్వీకరించబడవు.",
     "rules.r6": "చెల్లించిన రిజిస్ట్రేషన్ ఫీజు ఏ పరిస్థితిలోనూ తిరిగి ఇవ్వబడదు, మరో చిన్నారికి మార్చబడదు.",
     "rules.r7": "మీ ఎంట్రీ పాస్, రిజిస్ట్రేషన్ నంబర్ జాగ్రత్తగా ఉంచుకుని పోటీ రోజున డెస్క్ వద్ద చూపించండి.",
     "rules.g3": "పోటీ రోజు",
@@ -262,7 +262,7 @@ const T = {
     "ct.venue": "పోటీ వేదిక: త్వరలో ప్రకటిస్తాము",
     "ft.links": "లింకులు", "ft.contact": "సంప్రదించండి", "ft.rights": "© 2026 శివ డాన్స్ అకాడమీ, రాజంపేట",
     "form.title": "రిజిస్ట్రేషన్ ఫారం", "form.sub": "మీ చిన్నారి వివరాలు నింపండి. * గుర్తు ఉన్నవి తప్పనిసరి",
-    "form.last": "రిజిస్ట్రేషన్ చివరి తేదీ: 25 డిసెంబర్ 2026",
+    "form.last": "రిజిస్ట్రేషన్ చివరి తేదీ: 10 జనవరి 2027",
     "form.preview": "డిజైన్ ప్రివ్యూ: ఈ ఫారం ఇంకా కనెక్ట్ కాలేదు, కాబట్టి వివరాలు సేవ్ అవ్వవు. ఇప్పుడే రిజిస్టర్ చేసుకోవాలంటే 9912267182 లేదా 9542703316 కు కాల్ చేయండి",
     "form.student": "విద్యార్థి వివరాలు", "form.parent": "తల్లిదండ్రుల వివరాలు", "form.cats": "కేటగిరీలు",
     "form.name": "విద్యార్థి పేరు", "form.class": "తరగతి", "form.classPh": "ఉదా: 3వ తరగతి లేదా UKG", "form.section": "సెక్షన్", "form.opt": "ఐచ్ఛికం",
@@ -274,7 +274,7 @@ const T = {
     "form.decl": "పైన ఇచ్చిన సమాచారం నాకు తెలిసినంత వరకు సరైనదని ప్రకటిస్తున్నాను. శివాస్ కిడ్స్ మెగా టాలెంట్ హంట్ 2027 నియమాలు & నిబంధనలు చదివి, వాటిని పాటిస్తానని అంగీకరిస్తున్నాను. రిజిస్ట్రేషన్ ఫీజు తిరిగి ఇవ్వబడదని నాకు తెలుసు",
     "form.privacy": "మీ వివరాలను ఈ కార్యక్రమం కోసం నిర్వాహకులు మాత్రమే ఉపయోగిస్తారు. అవి ఎప్పుడూ బహిరంగంగా చూపబడవు",
     "form.total": "మొత్తం ఫీజు", "form.submit": "రిజిస్టర్ చేసి చెల్లించండి",
-    "form.closed": "రిజిస్ట్రేషన్ 25 డిసెంబర్ 2026తో ముగిసింది. సందేహాల కోసం మాకు కాల్ చేయండి",
+    "form.closed": "రిజిస్ట్రేషన్ 10 జనవరి 2027తో ముగిసింది. సందేహాల కోసం మాకు కాల్ చేయండి",
     "err.name": "పూర్తి పేరు ఇవ్వండి, కనీసం 2 అక్షరాలు", "err.class": "తరగతి ఇవ్వండి",
     "err.dob": "పుట్టిన తేదీ ఎంచుకోండి", "err.age": "31 జనవరి 2027 నాటికి చిన్నారి వయసు 3 నుండి 13 ఏళ్ళ మధ్య ఉండాలి",
     "err.school": "పాఠశాల పేరు ఇవ్వండి", "err.cats": "కనీసం ఒక కేటగిరీ ఎంచుకోండి",
@@ -338,7 +338,7 @@ document.querySelector(".menu-btn")?.addEventListener("click", (e) => {
 document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => header.classList.remove("open")));
 
 // countdown to the registration deadline, minute precision is enough
-// live countdown to the registration deadline (25 Dec 2026, 23:59:59 India time), every second
+// live countdown to the registration deadline (10 Jan 2027, 23:59:59 India time), every second
 function countdownParts(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
   return { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };

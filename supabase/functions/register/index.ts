@@ -9,7 +9,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
-const DEADLINE = Date.parse("2026-12-25T23:59:59+05:30");
+const DEADLINE = Date.parse("2027-01-10T23:59:59+05:30");
 const FEE = 500;
 const CAT_NAMES: Record<string, string> = {
   "dance": "Dance", "drawing": "Drawing", "singing": "Singing", "karate": "Karate", "silambam": "Silambam",
